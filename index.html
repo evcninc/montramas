@@ -100,6 +100,7 @@
   .hero-count-unit + .hero-count-unit{border-left:1px solid rgba(255,250,240,.18)}
   .hero-count-unit b{display:block; font-family:"Bricolage Grotesque",sans-serif; font-size:clamp(1.9rem,5.5vw,2.7rem); font-weight:800; line-height:1; color:var(--gold-soft); font-variant-numeric:tabular-nums}
   .hero-count-unit small{display:block; margin-top:6px; text-transform:uppercase; letter-spacing:.16em; font-size:.68rem; font-weight:700; color:#cfe0c8}
+  .hero-count-msg{margin:12px 0 0; text-align:center; font-family:"Caveat",cursive; font-size:1.35rem; line-height:1.2; color:#e6f0df}
 
   /* ---------- marquee ---------- */
   .marquee-wrap{overflow:hidden}
@@ -115,18 +116,6 @@
   @media (prefers-color-scheme: dark){ .kicker{color:#ff8f97} }
   h2{font-size:clamp(2.1rem,5vw,3.2rem); font-weight:800; letter-spacing:-.01em}
   .sub{color:var(--muted); max-width:600px; margin:14px 0 0}
-
-  /* countdown */
-  .count-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:42px}
-  .count-box{
-    position:relative; background:var(--card); border:1.5px solid var(--line); border-radius:20px;
-    padding:34px 12px 24px; text-align:center; box-shadow:var(--shadow); overflow:hidden;
-  }
-  .count-box::before{content:""; position:absolute; top:0; left:50%; transform:translateX(-50%); width:34px; height:100%; background:linear-gradient(90deg,transparent,rgba(200,32,43,.13),transparent)}
-  .count-box b{position:relative; display:block; font-family:"Bricolage Grotesque",sans-serif; font-size:clamp(2.4rem,6vw,3.8rem); font-weight:800; line-height:1; font-variant-numeric:tabular-nums}
-  .count-box small{position:relative; display:block; margin-top:9px; text-transform:uppercase; letter-spacing:.16em; font-size:.74rem; font-weight:700; color:var(--muted)}
-  .count-box .bow{position:absolute; top:10px; left:50%; transform:translateX(-50%); width:30px; height:16px}
-  .count-msg{margin-top:22px; font-family:"Caveat",cursive; font-size:1.6rem; color:var(--muted)}
 
   /* logo */
   .logo-sec{background:var(--bg2)}
@@ -329,7 +318,6 @@
     .hero-inner{padding:132px 22px 84px}
     .logo-grid,.decorate-grid,.card-grid,.game-grid,.token-grid,.bank-grid{grid-template-columns:1fr; gap:36px}
     .token-stats{grid-template-columns:1fr}
-    .count-grid{grid-template-columns:repeat(2,1fr)}
     section{padding:62px 0}
   }
   @media (max-width:520px){
@@ -390,7 +378,7 @@
         <a class="btn btn-ghost" href="#tokenomics">See tokenomics</a>
         <a class="btn btn-ghost" href="https://x.com/Montramas_" target="_blank" rel="noopener noreferrer" aria-label="Follow Montramas on X, @Montramas_"><svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>@Montramas_</a>
       </div>
-      <div class="hero-count">
+      <div class="hero-count" id="countdown">
         <div class="hero-count-head">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1" fill="#c8202b"/><rect x="5" y="12" width="14" height="9" rx="1" fill="#a31621"/><rect x="11" y="8" width="2" height="13" fill="#f5c542"/><path d="M12 8c-2.6 0-4.5-1.2-4.5-2.8C7.5 3.7 8.7 3 9.8 3 11.4 3 12 5.2 12 8zm0 0c2.6 0 4.5-1.2 4.5-2.8C16.5 3.7 15.3 3 14.2 3 12.6 3 12 5.2 12 8z" fill="#f5c542"/></svg>
           <b>Countdown to Christmas</b>
@@ -402,6 +390,7 @@
           <div class="hero-count-unit"><b id="hcd-mins">–</b><small>Minutes</small></div>
           <div class="hero-count-unit"><b id="hcd-secs">–</b><small>Seconds</small></div>
         </div>
+        <p class="hero-count-msg" id="countMsg"></p>
       </div>
     </div>
   </div>
@@ -409,22 +398,6 @@
   <div class="marquee-wrap" aria-hidden="true">
     <div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
   </div>
-
-  <!-- COUNTDOWN -->
-  <section id="countdown">
-    <div class="wrap">
-      <p class="kicker">waiting for the gifts</p>
-      <h2>Countdown to Christmas</h2>
-      <p class="sub">Until the morning of Friday, 25 December 2026, in your local time. Every second brings the gifts — and the Montramas tree — a little closer.</p>
-      <div class="count-grid" role="timer" aria-label="Time until Christmas Day 2026">
-        <div class="count-box"><svg class="bow" viewBox="0 0 30 16" aria-hidden="true"><path d="M15 8 L2 2 Q0 8 2 14 Z M15 8 L28 2 Q30 8 28 14 Z" fill="#c8202b"/><circle cx="15" cy="8" r="3.2" fill="#a31621"/></svg><b id="cd-days">–</b><small>Days</small></div>
-        <div class="count-box"><svg class="bow" viewBox="0 0 30 16" aria-hidden="true"><path d="M15 8 L2 2 Q0 8 2 14 Z M15 8 L28 2 Q30 8 28 14 Z" fill="#c8202b"/><circle cx="15" cy="8" r="3.2" fill="#a31621"/></svg><b id="cd-hours">–</b><small>Hours</small></div>
-        <div class="count-box"><svg class="bow" viewBox="0 0 30 16" aria-hidden="true"><path d="M15 8 L2 2 Q0 8 2 14 Z M15 8 L28 2 Q30 8 28 14 Z" fill="#c8202b"/><circle cx="15" cy="8" r="3.2" fill="#a31621"/></svg><b id="cd-mins">–</b><small>Minutes</small></div>
-        <div class="count-box"><svg class="bow" viewBox="0 0 30 16" aria-hidden="true"><path d="M15 8 L2 2 Q0 8 2 14 Z M15 8 L28 2 Q30 8 28 14 Z" fill="#c8202b"/><circle cx="15" cy="8" r="3.2" fill="#a31621"/></svg><b id="cd-secs">–</b><small>Seconds</small></div>
-      </div>
-      <p class="count-msg" id="countMsg"></p>
-    </div>
-  </section>
 
   <!-- GAME -->
   <section class="game-sec" id="game">
@@ -1017,7 +990,7 @@
       sparkle(det && det.open ? [1567.98, 2093.0] : [2093.0, 1567.98], 0.09, 0.08);
       return;
     }
-    var box = e.target.closest(".count-box, .token-stat, .alloc-list li, .variant, .board-row, .hud-box");
+    var box = e.target.closest(".hero-count-unit, .token-stat, .alloc-list li, .variant, .board-row, .hud-box");
     if (box){
       var siblings = box.parentElement ? Array.prototype.indexOf.call(box.parentElement.children, box) : 0;
       bell(BELL_NOTES[Math.abs(siblings) % BELL_NOTES.length], 0, 0.09, 1.4);
@@ -1039,7 +1012,7 @@
   if (fineHover){
     document.addEventListener("pointerover", function(e){
       if (!soundOn || !audioCtx || !e.target.closest) return;
-      var el = e.target.closest("nav a, .btn, .snow-btn, .count-box, .variant, .orn, summary, .board-row");
+      var el = e.target.closest("nav a, .btn, .snow-btn, .hero-count-unit, .variant, .orn, summary, .board-row");
       if (!el || el === lastHoverEl) return;
       var now = Date.now();
       if (now - lastHoverAt < 280) return;
@@ -1091,18 +1064,13 @@
   /* countdown to 25 Dec 2026, local time */
   var target = new Date(2026, 11, 25, 0, 0, 0);
   var els = {
-    d: document.getElementById("cd-days"), h: document.getElementById("cd-hours"),
-    m: document.getElementById("cd-mins"), s: document.getElementById("cd-secs"),
-    msg: document.getElementById("countMsg")
-  };
-  var heroEls = {
     d: document.getElementById("hcd-days"), h: document.getElementById("hcd-hours"),
-    m: document.getElementById("hcd-mins"), s: document.getElementById("hcd-secs")
+    m: document.getElementById("hcd-mins"), s: document.getElementById("hcd-secs"),
+    msg: document.getElementById("countMsg")
   };
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   function setCount(d, h, m, s){
     els.d.textContent = d; els.h.textContent = h; els.m.textContent = m; els.s.textContent = s;
-    heroEls.d.textContent = d; heroEls.h.textContent = h; heroEls.m.textContent = m; heroEls.s.textContent = s;
   }
   function tick(){
     var diff = target - new Date();
