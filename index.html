@@ -83,8 +83,23 @@
   .btn-red:hover{background:var(--red-d)}
   .btn-ghost{background:rgba(7,32,22,.3); color:var(--snow); border-color:rgba(255,250,240,.6)}
   .btn-ghost:hover{background:rgba(255,250,240,.15)}
+  .x-icon{width:16px; height:16px; fill:currentColor; flex:none}
   .hero-note{margin-top:26px; font-size:.92rem; color:#cfe0c8; display:flex; align-items:center; gap:9px}
   .hero-note::before{content:""; width:26px; height:2px; background:var(--gold-soft); border-radius:2px}
+  .hero-count{
+    margin-top:34px; max-width:580px; padding:18px 22px 20px;
+    background:rgba(4,26,18,.62); border:1.5px solid rgba(245,197,66,.45);
+    border-radius:22px; backdrop-filter:blur(6px);
+  }
+  .hero-count-head{display:flex; align-items:center; gap:11px; flex-wrap:wrap}
+  .hero-count-head svg{width:26px; height:26px; flex:none}
+  .hero-count-head b{font-family:"Bricolage Grotesque",sans-serif; font-size:1.12rem; font-weight:800; letter-spacing:.01em}
+  .hero-count-head span{color:#cfe0c8; font-size:.92rem}
+  .hero-count-grid{display:grid; grid-template-columns:repeat(4,1fr); margin-top:14px}
+  .hero-count-unit{text-align:center; padding:2px 4px}
+  .hero-count-unit + .hero-count-unit{border-left:1px solid rgba(255,250,240,.18)}
+  .hero-count-unit b{display:block; font-family:"Bricolage Grotesque",sans-serif; font-size:clamp(1.9rem,5.5vw,2.7rem); font-weight:800; line-height:1; color:var(--gold-soft); font-variant-numeric:tabular-nums}
+  .hero-count-unit small{display:block; margin-top:6px; text-transform:uppercase; letter-spacing:.16em; font-size:.68rem; font-weight:700; color:#cfe0c8}
 
   /* ---------- marquee ---------- */
   .marquee-wrap{overflow:hidden}
@@ -304,6 +319,8 @@
   .foot .brand{color:var(--snow)}
   .foot p{margin:0; font-size:.93rem}
   .foot a.top{color:var(--gold-soft); font-weight:700; text-decoration:none; padding:10px 4px}
+  .foot a.x-link{display:inline-flex; align-items:center; gap:8px; color:var(--gold-soft); font-weight:700; text-decoration:none; padding:10px 4px}
+  .foot a.x-link:hover{text-decoration:underline}
 
   @media (max-width:860px){
     nav a{display:none}
@@ -350,6 +367,7 @@
     <span>Montra<span class="mas">mas</span></span>
   </a>
   <nav aria-label="Sections">
+    <a href="#countdown">Countdown</a>
     <a href="#game">Game</a>
     <a href="#tokenomics">Tokenomics</a>
     <a href="#logo">The logo</a>
@@ -370,8 +388,21 @@
       <div class="cta-row">
         <a class="btn btn-red" href="#game">Play &amp; earn points</a>
         <a class="btn btn-ghost" href="#tokenomics">See tokenomics</a>
+        <a class="btn btn-ghost" href="https://x.com/Montramas_" target="_blank" rel="noopener noreferrer" aria-label="Follow Montramas on X, @Montramas_"><svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>@Montramas_</a>
       </div>
-      <p class="hero-note">Counting down to Friday, 25 December 2026</p>
+      <div class="hero-count">
+        <div class="hero-count-head">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1" fill="#c8202b"/><rect x="5" y="12" width="14" height="9" rx="1" fill="#a31621"/><rect x="11" y="8" width="2" height="13" fill="#f5c542"/><path d="M12 8c-2.6 0-4.5-1.2-4.5-2.8C7.5 3.7 8.7 3 9.8 3 11.4 3 12 5.2 12 8zm0 0c2.6 0 4.5-1.2 4.5-2.8C16.5 3.7 15.3 3 14.2 3 12.6 3 12 5.2 12 8z" fill="#f5c542"/></svg>
+          <b>Countdown to Christmas</b>
+          <span>waiting for the gifts — Friday, 25 December 2026</span>
+        </div>
+        <div class="hero-count-grid" role="timer" aria-label="Time until Christmas Day 2026, waiting for the gifts">
+          <div class="hero-count-unit"><b id="hcd-days">–</b><small>Days</small></div>
+          <div class="hero-count-unit"><b id="hcd-hours">–</b><small>Hours</small></div>
+          <div class="hero-count-unit"><b id="hcd-mins">–</b><small>Minutes</small></div>
+          <div class="hero-count-unit"><b id="hcd-secs">–</b><small>Seconds</small></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -382,9 +413,9 @@
   <!-- COUNTDOWN -->
   <section id="countdown">
     <div class="wrap">
-      <p class="kicker">how many sleeps left?</p>
+      <p class="kicker">waiting for the gifts</p>
       <h2>Countdown to Christmas</h2>
-      <p class="sub">Until the morning of 25 December 2026, in your local time. Every second brings the Montramas tree a little closer.</p>
+      <p class="sub">Until the morning of Friday, 25 December 2026, in your local time. Every second brings the gifts — and the Montramas tree — a little closer.</p>
       <div class="count-grid" role="timer" aria-label="Time until Christmas Day 2026">
         <div class="count-box"><svg class="bow" viewBox="0 0 30 16" aria-hidden="true"><path d="M15 8 L2 2 Q0 8 2 14 Z M15 8 L28 2 Q30 8 28 14 Z" fill="#c8202b"/><circle cx="15" cy="8" r="3.2" fill="#a31621"/></svg><b id="cd-days">–</b><small>Days</small></div>
         <div class="count-box"><svg class="bow" viewBox="0 0 30 16" aria-hidden="true"><path d="M15 8 L2 2 Q0 8 2 14 Z M15 8 L28 2 Q30 8 28 14 Z" fill="#c8202b"/><circle cx="15" cy="8" r="3.2" fill="#a31621"/></svg><b id="cd-hours">–</b><small>Hours</small></div>
@@ -674,6 +705,7 @@
       <span>Montra<span class="mas">mas</span></span>
     </a>
     <p>Merry Christmas 2026 — may your tree always be fully lit.</p>
+    <a class="x-link" href="https://x.com/Montramas_" target="_blank" rel="noopener noreferrer" aria-label="Follow Montramas on X, @Montramas_"><svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>@Montramas_</a>
     <a class="top" href="#top">Back to top ↑</a>
   </div>
 </footer>
@@ -1063,28 +1095,35 @@
     m: document.getElementById("cd-mins"), s: document.getElementById("cd-secs"),
     msg: document.getElementById("countMsg")
   };
+  var heroEls = {
+    d: document.getElementById("hcd-days"), h: document.getElementById("hcd-hours"),
+    m: document.getElementById("hcd-mins"), s: document.getElementById("hcd-secs")
+  };
   function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function setCount(d, h, m, s){
+    els.d.textContent = d; els.h.textContent = h; els.m.textContent = m; els.s.textContent = s;
+    heroEls.d.textContent = d; heroEls.h.textContent = h; heroEls.m.textContent = m; heroEls.s.textContent = s;
+  }
   function tick(){
     var diff = target - new Date();
     if (diff <= 0){
-      els.d.textContent = "0"; els.h.textContent = "00"; els.m.textContent = "00"; els.s.textContent = "00";
-      els.msg.textContent = "It's Christmas — Merry Montramas!";
+      setCount("0", "00", "00", "00");
+      els.msg.textContent = "It's Christmas — the gifts are here. Merry Montramas!";
       return;
     }
     var secs = Math.floor(diff / 1000);
     var days = Math.floor(secs / 86400);
-    els.d.textContent = days;
-    els.h.textContent = pad(Math.floor(secs % 86400 / 3600));
+    var hoursNow = pad(Math.floor(secs % 86400 / 3600));
     var minsNow = Math.floor(secs % 3600 / 60);
-    els.m.textContent = pad(minsNow);
     if (lastCdMinute !== null && minsNow !== lastCdMinute &&
         soundOn && audioCtx && !document.hidden){
       bell(2637.02, 0, 0.016, 1.6);
     }
     lastCdMinute = minsNow;
-    els.s.textContent = pad(secs % 60);
-    els.msg.textContent = days === 1 ? "One more sleep. Almost there." :
-      days === 0 ? "Tonight's the night." : days + " sleeps to go — plenty of time to decorate.";
+    setCount(days, hoursNow, pad(minsNow), pad(secs % 60));
+    els.msg.textContent = days === 1 ? "One more sleep — the gifts are almost here." :
+      days === 0 ? "Tonight's the night — the gifts are on their way." :
+      days + " sleeps to go — the gifts are getting closer.";
   }
   tick(); setInterval(tick, 1000);
 
